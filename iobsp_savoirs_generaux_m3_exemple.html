@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemple commenté — Le compte rendu d&#x27;un premier rendez-vous</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.mail{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:0;margin:16px 0;overflow:hidden}
+.mail .ent{background:#F7F1F5;border-bottom:1px solid var(--filet);padding:10px 16px;font-size:14px}
+.mail .ent b{color:var(--prune-fonce)}
+.mail .txt{padding:14px 18px;font-size:15.2px}
+.mail p{margin:0 0 10px}
+.err{background:#FDECEC;border-bottom:2px solid var(--ko);padding:0 2px;border-radius:3px}
+.cor{display:none;background:#E9F6EE;border-bottom:2px solid var(--ok);padding:0 2px;border-radius:3px;color:var(--ok);font-weight:700}
+.nf{font-size:11px;vertical-align:super;font-weight:800;color:var(--ko)}
+body.vu .err{text-decoration:line-through;background:none;border:0;color:var(--gris-moyen)}
+body.vu .cor{display:inline}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;border:0;
+ padding:12px 22px;border-radius:8px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.liste{display:none}body.vu .liste{display:block}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">IOBSP · Savoirs généraux <span>/</span> Module 3</div><h1>Le compte rendu d'un premier rendez-vous</h1><p class="sous">Exemple commenté — Les fondamentaux du droit commun</p>
+</div></header>
+<div class="wrap">
+
+<h2><span class="num">1 ·</span>La situation</h2>
+<div class="carte">
+<p>Hugo, conseiller arrivé il y a un mois, a reçu M. et Mme Charpentier, mariés sans contrat, qui achètent leur résidence principale. Il a rédigé le compte rendu ci-dessous pour son responsable. Repérez les six passages qui posent un problème juridique, puis affichez la correction.</p>
+<div class="mail">
+ <div class="ent"><b>Compte rendu de rendez-vous</b> — dossier Charpentier, rédigé par Hugo</div>
+ <div class="txt"><p>Les clients sont mariés depuis 2011, sans contrat de mariage. Monsieur est salarié, Madame sans revenus.</p><p><span class="err">Monsieur empruntera seul et le bien sera à son nom : inutile de faire intervenir son épouse.</span> <span class="cor">Mariés sans contrat : le bien acquis sera commun. Il faut au minimum le consentement exprès de Madame, et la banque demandera sans doute qu'elle soit coemprunteuse.</span><span class="nf">1</span></p><p><span class="err">Madame était présente au rendez-vous : son accord est donc acquis.</span> <span class="cor">Le consentement de Madame devra être recueilli par une signature dédiée : sa présence au rendez-vous ne suffit pas.</span><span class="nf">2</span></p><p>Leur fille Léa, pacsée, achète aussi avec son partenaire. <span class="err">Le PACS les rend solidaires : un seul emprunteur suffira.</span> <span class="cor">Le PACS ne crée aucune solidarité sur un emprunt immobilier : ils seront coemprunteurs.</span><span class="nf">3</span></p><p>Le père de Monsieur se portera caution. <span class="err">Il est sous curatelle, mais il signera seul : la curatelle ne vise que la gestion courante.</span> <span class="cor">Il est sous curatelle : je demande le jugement, et il signera avec l'assistance de son curateur.</span><span class="nf">4</span></p><p><span class="err">Je n'ai pas parlé des indemnités de remboursement anticipé : ils n'ont pas posé la question.</span> <span class="cor">Je leur ai présenté les indemnités de remboursement anticipé, et je l'ai noté au dossier.</span><span class="nf">5</span></p><p><span class="err">J'ai déjà envoyé le dossier complet, questionnaire de santé compris, à cinq banques pour voir lesquelles répondent.</span> <span class="cor">J'enverrai le dossier aux établissements dont les clients auront validé la liste par écrit, sans le questionnaire de santé, qui ne concerne que l'assureur.</span><span class="nf">6</span></p></div>
+</div>
+<button class="btn" id="voir" onclick="document.body.classList.add('vu');this.style.display='none'">Afficher la correction</button>
+</div>
+
+<div class="liste">
+<h2><span class="num">2 ·</span>Les corrections, une par une</h2>
+<div class="carte">
+<table><thead><tr><th>N°</th><th>Point</th><th>Le raisonnement</th></tr></thead><tbody><tr><td><b>1</b></td><td>Le régime matrimonial</td><td>Sans contrat, c'est la <b>communauté réduite aux acquêts</b> : le bien acheté pendant le mariage est commun. Sans le consentement exprès de Madame, l'emprunt n'engage que les biens propres et les revenus de Monsieur (art. 1415 C. civ.) — la garantie du prêteur fond, le dossier sera refusé.</td></tr><tr><td><b>2</b></td><td>Le consentement exprès</td><td>Le consentement du conjoint doit être <b>EXPRÈS</b> : une signature dédiée, pas une présence. Et consentir n'est pas s'engager : Madame qui consent n'engage pas ses biens propres.</td></tr><tr><td><b>3</b></td><td>Le PACS</td><td>Depuis 2007, le PACS est un régime de séparation des patrimoines ; la solidarité est limitée aux dettes de la vie courante. Pour engager les deux partenaires, une seule solution : <b>les faire coemprunteurs</b>.</td></tr><tr><td><b>4</b></td><td>La curatelle</td><td>La curatelle est un régime d'<b>ASSISTANCE</b> : le majeur protégé ne fait pas seul les actes graves. Il faut le jugement, et la signature du curateur à côté de la sienne. Sans cela, l'engagement est annulable.</td></tr><tr><td><b>5</b></td><td>Le devoir d'information</td><td>Taire une information déterminante que l'on connaît, c'est s'exposer à la <b>réticence dolosive</b>. Le devoir d'information de l'article 1112-1 ne dépend pas des questions du client — et ce qui n'est pas tracé n'existe pas.</td></tr><tr><td><b>6</b></td><td>Secret et données</td><td>Le secret bancaire se propage à l'intermédiaire, et le RGPD impose la minimisation. Envoyer un dossier complet à cinq banques « pour voir », sans accord écrit sur la liste, viole les deux ; le questionnaire de santé n'a <b>rien à faire chez le prêteur</b>.</td></tr></tbody></table>
+</div>
+
+<h2><span class="num">3 ·</span>Ce qu'il faut en retenir</h2>
+<div class="carte"><div class="enc"><span class="t">CE QUE CE COMPTE RENDU MONTRE</span>Aucune de ces erreurs n'est commerciale. Toutes viennent d'une question non posée ou d'une règle de droit civil ignorée : régime matrimonial, capacité, information, données.</div><div class="enc al"><span class="t">CE QUE RISQUE LE CABINET</span>Un dossier refusé, un engagement annulable, une mise en cause pour défaut d'information, une faute sur les données de santé : quatre risques distincts dans un seul rendez-vous.</div><div class="enc ci"><span class="t">LA RÈGLE OPÉRATIONNELLE</span>Dès le premier rendez-vous : « Êtes-vous mariés ? Avec un contrat ? Faites-vous l'objet d'une mesure de protection ? » Puis tracer l'information donnée et faire valider par écrit la liste des destinataires.</div></div>
+</div>
+
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
